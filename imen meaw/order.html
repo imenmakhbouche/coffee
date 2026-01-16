@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Products</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: #572306;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h2 {
+            color: #572306;
+            margin-top: 30px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #572306;
+        }
+
+        .card button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #572306;
+            color: white;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background: #462303;
+        }
+
+        .cart {
+            background: white;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cart li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .order-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background: #572306;
+            color: white;
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background: #462303;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕🐾 Café & Animal Shop</h1>
+</header>
+
+<div class="container">
+
+    <!-- CAFE PRODUCTS -->
+    <h2>☕ Café Products</h2>
+    <div class="products">
+        <div class="card">
+            <img src="espressoo.jpg">
+            <h3>Espresso</h3>
+            <p class="price">$3</p>
+            <button onclick="addToCart('Espresso', 3)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="lattee.jpg">
+            <h3>Latte</h3>
+            <p class="price">$4</p>
+            <button onclick="addToCart('Latte', 4)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="cappuccino.jpg">
+            <h3>cappuccino</h3>
+            <p class="price">$4.5</p>
+            <button onclick="addToCart('cappuccino', 4.5)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="americano.jpg">
+            <h3>americano</h3>
+            <p class="price">$3.5</p>
+            <button onclick="addToCart('americano', 3.5)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="cafeglace.jpg">
+            <h3>ice coffee</h3>
+            <p class="price">$5</p>
+            <button onclick="addToCart('ice coffee', 5)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="chocolachaud.jpeg">
+            <h3>hot chocolate</h3>
+            <p class="price">$4.2</p>
+            <button onclick="addToCart('hot chocolate', 4.2)">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- ANIMAL PRODUCTS -->
+    <h2>🐾 Animal Products</h2>
+    <div class="products">
+        <div class="card">
+            <img src="food1.jpeg">
+            <h3>whiskas</h3>
+            <p class="price">$4</p>
+            <button onclick="addToCart('whiskas', 4)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="food2.jpeg">
+            <h3>meow mix</h3>
+            <p class="price">$4</p>
+            <button onclick="addToCart('meow mix', 4)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="food3.jpeg">
+            <h3>fancy feast</h3>
+            <p class="price">$4</p>
+            <button onclick="addToCart('fancy feast', 4)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="food4.jpeg">
+            <h3>Sheba</h3>
+            <p class="price">$4</p>
+            <button onclick="addToCart('Sheba', 4)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="food5.jpeg">
+            <h3>catmor</h3>
+            <p class="price">$4</p>
+            <button onclick="addToCart('catmor', 4)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="food6.jpeg">
+            <h3>Aatascat</h3>
+            <p class="price">$4</p>
+            <button onclick="addToCart('Aatascat', 4)">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- CART -->
+    <div class="cart">
+        <h2>🛒 Cart</h2>
+        <ul id="cartItems"></ul>
+        <p><strong>Total: $<span id="total">0</span></strong></p>
+        <button class="order-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        total += price;
+        updateCart();
+    }
+
+    function updateCart() {
+        const cartItems = document.getElementById("cartItems");
+        cartItems.innerHTML = "";
+
+        cart.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item.name;
+            const span = document.createElement("span");
+            span.textContent = "$" + item.price;
+            li.appendChild(span);
+            cartItems.appendChild(li);
+        });
+
+        document.getElementById("total").textContent = total;
+    }
+
+    function placeOrder() {
+        if (cart.length === 0) {
+            alert("🛑 Cart is empty!");
+            return;
+        }
+
+        alert("✅ Order placed successfully!\nTotal: $" + total);
+        cart = [];
+        total = 0;
+        updateCart();
+    }
+</script>
+
+</body>
+</html>

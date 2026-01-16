@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #864e05, #ffd1a5);
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #572306;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            color: #3b2003;
+        }
+        .acc {
+            background-image: url('acc.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #572306;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+        footer {
+            background-color: #572306;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="image1">
+    <img src="imggg.png" width="200" height="150">
+    </div>
+    <h1>Café meaw App</h1>
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#">Menu</a>
+        <a href="#">Contact</a>
+        <a href="index.html">Déconnexion</a>
+    </nav>
+</header>
+<section class="acc">
+<section class="hero">
+    <h2>Bienvenue sur notre plateforme</h2>
+    <p>Commandez votre produit préféré et découvrez nos spécialités </p>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h3>Nos specialite</h3>
+        <a href="reservation.html">
+        <p>Découvrez une large sélection de cafés de qualité.</p>
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>🛒 Commandes</h3>
+        <a href="order.html">
+        <p>Passez vos commandes en ligne rapidement.</p>
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>📍 Localisation</h3>
+        <a href="location.html">
+        <p>Trouvez nos cafés près de chez vous.</p>
+        </a>
+    </div>
+</section>
+</section>
+<footer>
+    © 2026 Café App – Tous droits réservés
+</footer>
+</body>
+</html>
